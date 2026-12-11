@@ -7,9 +7,6 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
 
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 import "@/styles/logo_slider.css";
 
 const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!;

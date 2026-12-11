@@ -12,9 +12,6 @@ import { Menu, X } from "lucide-react"
 import Image from "next/image"
 
 import ServicesTabs from "@/components/ServicesTabs"
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 import "../styles/logo_slider.css";
 
 
