@@ -1,7 +1,7 @@
 import React from 'react'
 
 const About = () => {
-    const aboutImage = "/images/about_1.png"
+    const aboutImage = "/images/about_1.webp"
 
     return (
         <div className="grid lg:grid-cols-2 items-center gap-12 max-w-7xl mx-auto px-4">
@@ -39,7 +39,8 @@ const About = () => {
             <div className="w-full h-auto md:h-[500px] lg:h-[600px]">
                 <img
                     src={aboutImage}
-                    alt="Equipo profesional"
+                    alt="Equipo de Prevención HS con casco y chaleco en una obra"
+                    loading="lazy"
                     className="w-full h-full object-cover rounded-xl shadow-xl"
                 />
             </div>

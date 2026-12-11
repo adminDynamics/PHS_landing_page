@@ -79,13 +79,13 @@ export default function SafetyConsultingLanding() {
               {isNavbarDark ? (
                 <img
                   src={logoImageBlanco || "/placeholder.svg"}
-                  alt="PHS Logo Blanco"
+                  alt="Prevención HS"
                   className="h-10 w-auto object-contain transition-all duration-300"
                 />
               ) : (
                 <img
                   src={logoImage || "/placeholder.svg"}
-                  alt="PHS Logo"
+                  alt="Prevención HS"
                   className="h-10 w-auto object-contain transition-all duration-300"
                 />
               )}
@@ -139,7 +139,7 @@ export default function SafetyConsultingLanding() {
           {/* Background Image */}
           <div className="absolute inset-0 z-0">
 
-            <img src={heroImage} alt="Hero background" className="w-full h-full object-cover" />
+            <img src={heroImage} alt="Profesional de higiene y seguridad laboral con casco y chaleco reflectivo" className="w-full h-full object-cover" fetchPriority="high" />
 
             <div className="absolute inset-0 bg-black/40"></div>
           </div>
@@ -152,9 +152,12 @@ export default function SafetyConsultingLanding() {
               <div className="mb-6 animate-fade-in-up">
                 <img
                   src={logoImageBlancoXL || "/placeholder.svg"}
-                  alt="Logo Prevención HS"
-                  className="mx-auto mb-8 w-[400px] md:w-[500px] lg:w-[600px]"
+                  alt="Prevención HS - Asesores en Higiene y Seguridad"
+                  className="mx-auto mb-6 w-[400px] md:w-[500px] lg:w-[600px]"
                 />
+                <h1 className="mx-auto mb-8 max-w-2xl text-lg md:text-2xl font-light leading-snug text-white/90">
+                  Servicio externo de Higiene y Seguridad laboral para empresas
+                </h1>
               </div>
 
               <Button

@@ -3,17 +3,17 @@ import React from 'react'
 const Clientes = () => {
 
     const logoImages = [
-        { item_id: 1, imagen: "/images/clientes/clientes_1.png" },
-        { item_id: 2, imagen: "/images/clientes/clientes_2.png" },
-        { item_id: 3, imagen: "/images/clientes/clientes_3.png" },
-        { item_id: 3, imagen: "/images/clientes/clientes_4.png" },
-        { item_id: 1, imagen: "/images/clientes/clientes_5.png" }
+        { nombre: "ARCA", imagen: "/images/clientes/clientes_1.png" },
+        { nombre: "Credipaz", imagen: "/images/clientes/clientes_2.png" },
+        { nombre: "Eldu Trafoconsult", imagen: "/images/clientes/clientes_3.png" },
+        { nombre: "Phi-Digital", imagen: "/images/clientes/clientes_4.png" },
+        { nombre: "NDM Repuestos", imagen: "/images/clientes/clientes_5.png" }
     ]
     
     return (
         <div className="w-screen overflow-hidden">
             <div className="text-center mt-2 mb-6">
-                <p className="text-sm text-gray-500 font-medium">Nuestra cartera de clientes</p>
+                <h2 className="text-sm text-gray-500 font-medium">Nuestra cartera de clientes</h2>
             </div>
 
             <div className="logo-marquee">
@@ -22,7 +22,9 @@ const Clientes = () => {
                         <img
                             key={`logo-slide-${idx}`}
                             src={logo.imagen || "/placeholder.svg"}
-                            alt={`Logo ${logo.item_id}`}
+                            alt={idx < logoImages.length ? `Cliente: ${logo.nombre}` : ""}
+                            aria-hidden={idx >= logoImages.length}
+                            loading="lazy"
                             className="h-12 w-auto mx-6"
                         />
                     ))}

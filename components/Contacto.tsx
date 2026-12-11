@@ -28,27 +28,40 @@ const Contacto = () => {
     
     const form = useRef<HTMLFormElement>(null)
 
-    const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
+    const [enviando, setEnviando] = React.useState(false)
+
+    // Envía la consulta al CRM y el mail de aviso (EmailJS). Si llega por al menos uno de los dos, está ok.
+    const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault()
-    
-      if (!form.current) return
-    
-      emailjs.sendForm(
-        serviceId,
-        templateId,
-        form.current,
-        publicKey
-      ).then(
-        () => {
-          alert('Mensaje enviado correctamente')
-          form.current?.reset()
-        },
-        (error) => {
-          alert('Ocurrió un error al enviar el mensaje')
-          console.error(error)
-        }
-      )
-    }   
+      if (!form.current || enviando) return
+      setEnviando(true)
+
+      const datos = Object.fromEntries(new FormData(form.current).entries())
+      const params = new URLSearchParams(window.location.search)
+      const alCrm = fetch("/api/consulta", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          ...datos,
+          utm_source: params.get("utm_source") ?? undefined,
+          referrer: document.referrer || undefined,
+        }),
+      }).then((r) => {
+        if (!r.ok) throw new Error(`CRM ${r.status}`)
+      })
+      const porMail = emailjs.sendForm(serviceId, templateId, form.current, publicKey)
+
+      const [crm, mail] = await Promise.allSettled([alCrm, porMail])
+      setEnviando(false)
+      if (crm.status === "fulfilled" || mail.status === "fulfilled") {
+        alert("Mensaje enviado correctamente")
+        form.current?.reset()
+      } else {
+        alert("Ocurrió un error al enviar el mensaje. Probá de nuevo o escribinos por WhatsApp.")
+        console.error(crm, mail)
+      }
+    }
+
     return (
         <div className="w-full max-w-6xl mx-auto px-2 sm:px-4 md:px-6">
             <div className="bg-white rounded-2xl shadow-2xl p-2 sm:p-4 md:p-8 lg:p-12 flex flex-col lg:flex-row gap-4 sm:gap-8 lg:gap-12 items-stretch">
@@ -166,11 +179,18 @@ const Contacto = () => {
     />
   </div>
 
+  {/* Campo trampa para robots: oculto para las personas */}
+  <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+    <label htmlFor="sitio_web">No completar</label>
+    <input type="text" name="sitio_web" id="sitio_web" tabIndex={-1} autoComplete="off" />
+  </div>
+
   <Button
     type="submit"
+    disabled={enviando}
     className="w-full bg-teal-600 hover:bg-teal-700 text-white h-12 text-lg rounded-full"
   >
-    Enviar Consulta
+    {enviando ? "Enviando..." : "Enviar Consulta"}
   </Button>
 </form>
          
